@@ -1,0 +1,107 @@
+/*1. Reset CSS e Estilos Globais*/
+:root {
+    --cor-fundo: #141414;
+    --cor-branco: #ffffff;
+    --cor-texto-primario: #1c1e21;
+    --cor-texto-secundario: #FFAA7A;
+    --cor-borda: #dcdfe3;
+    --cor-acento: #FF5A00;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background-color: var(--cor-fundo);
+    /* Centralizando o componente na página para visualização*/
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+/*2. Estilos do Componente Principal: .card*/
+.card {
+    background-color: var(--cor-branco);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    width: 320px;
+/*Aqui que começa a magica da transformação */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    text-align: center;
+
+}
+
+/*3. Efeito de Hover no card */
+.card:hover {
+    transform: translateY(+10px); /*Movimenta o card para cima em 10px */
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2)
+}
+
+/*4. Estilos da Imagem do Card */
+.card_image-container{
+    width: 100%;
+    height: 350px;
+    /*Altura fixa para o container da imagem */
+}
+
+.card_image{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Cobre todo o container mantendo a proporçã/ garante que a imagem cubra o espaço sem distorcer*/
+}
+
+.card_info{
+    padding: 24px;
+}
+
+.card_name{
+    font-size: 1.5rem; /*24px*/
+    color: var(--cor-texto-primario);
+    margin-bottom: 8px;
+}
+
+.card_tittle{
+    font-size: 1rem; /*16px*/
+    color: var(--cor-texto-secundario);
+    margin-bottom: 16px;
+}
+
+.card_social{
+    display: flex; /*Ativa o flexbox*/
+    justify-content: center; /*centraliza os itens*/
+    gap: 16px;
+}
+
+.card_social a{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cor-acento);
+    width: 40px;
+    height: 40px;
+    font-size: 15px;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    border: 2px solid var(--cor-acento);
+    border-radius: 50px;
+    font-weight: bold;
+}
+
+.card_social a :hover {
+    background-color: var(--cor-acento);
+    color: var(--cor-branco);
+    border-color: var(--cor-acento);
+}
+
+@media (max-width:400px){
+    .card {
+        width: 90px;
+    }
+}
